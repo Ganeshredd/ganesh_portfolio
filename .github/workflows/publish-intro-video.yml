@@ -1,0 +1,33 @@
+name: Publish portfolio intro video
+on:
+  push:
+    paths:
+      - .github/workflows/publish-intro-video.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download and verify approved video
+        env:
+          SOURCE_URL: "https://resource2.heygen.ai/video/edaf973d2fa0460ca672951e60a529d1/original.mp4?Expires=1797120000&Signature=G6u7~WU2OtR8eqiXT9yHx85LSqfVkKaM~zKikGfC2NMiTxUWwQfL8UgKqAmA-I6EHlci9Av41PxGC4A1s0QAJtsttT2a7FYa73S6SJ2gIpdcIKjkqVjLwOZolBC3hvHyEZ4ft5PSuV1KcZWS-4dRzp1bYtWYV988kdWYRfSrwyDz9lrLwyAiKPYxSQpQsQrPyUTua4LxnkUbxeNKUOmFFN~1FnLtp-Ld8Wl4WbVSJHWcc2teH30iFX4KBrf4Wjnj2PHPOm1snZgwI9kdrNPkjccnyC-PtrTTdfu63OwEpxT22s1RAOT4~VNTi2LrhaVLPA~IkhbUXcfFM90njdFZ4A__&Key-Pair-Id=K3H8X2ML80PLF9"
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error "$SOURCE_URL" -o ganesh-intro-video.mp4
+          echo 'd09016be4a10bf504c17874990c7045c0139dc2fb627ca94e142330715b88112  ganesh-intro-video.mp4' | sha256sum -c -
+          test "$(stat -c%s ganesh-intro-video.mp4)" -eq 9687456
+      - name: Commit MP4 to the public portfolio repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ganesh-intro-video.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m "Add Ganesh talking introduction video"
+            git push
+          fi
