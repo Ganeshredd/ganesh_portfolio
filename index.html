@@ -279,6 +279,46 @@ footer .wrap{align-items:center}
 .vt{font:12px var(--mono);color:var(--mut);white-space:nowrap}
 #play.on{border-color:var(--red2);background:#e5383b1a}
 @media(max-width:760px){.vbar{position:relative;left:auto;right:auto;bottom:auto;width:100%;max-width:330px;order:1}.arch.playing .badge{display:none}}
+
+/* ===== Phone polish ===== */
+.tagline .dt{margin-left:-10px;white-space:pre}
+@media(max-width:480px){.tagline .dt{display:none}.tagline{font-size:12px}}
+@media(max-width:760px){
+  section{padding:58px 0}
+  .sh{margin-bottom:30px}.sh h2{font-size:36px;margin-top:14px}.sh p{font-size:16px;margin-top:14px}
+  .k{line-height:1.7;letter-spacing:.16em}
+  .hero{padding:34px 0 46px}.hero .k{margin:20px 0 14px}
+  .tagline{font-size:11.5px;padding:7px 12px;max-width:100%}
+  .hero h1{font-size:48px}.lede{font-size:16.5px;margin:20px 0 24px}
+  .ctas .pill{min-height:46px}
+  .social{margin-top:22px}
+  .arch{width:100%;margin-top:8px}.arch .frame{width:min(84%,320px)}
+  .arch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;justify-items:center}
+  .arch .frame{grid-column:1/-1}
+  .badge{padding:9px 10px;border-radius:10px;max-width:none;width:100%}
+  .badge small{font-size:8.5px;letter-spacing:.1em}.badge b{font-size:12px;line-height:1.25;display:block}
+  .vbar{grid-column:1/-1}
+  .ticker{padding:14px 0}.ticker b{font-size:20px}.ticker li{font-size:12.5px;padding:0 20px}.ticker li:after{margin-left:20px}
+  .about{gap:28px}.about .big{font-size:21px}
+  .prin li{padding:16px 0}.prin h3{font-size:21px}
+  .tl{margin-top:24px}.tl li{padding:6px 0;font-size:14.5px}
+  .facts{margin-top:36px}.facts div{padding:18px 16px}.facts b{font-size:30px;margin-bottom:6px}.facts span{font-size:12.5px;line-height:1.5;display:block}
+  .proj{padding:40px 0;gap:22px}.proj h3{font-size:34px;margin:12px 0 10px}.proj .desc{font-size:15.5px;margin-bottom:18px}
+  .mets{gap:10px;padding:14px 0}.mets b{font-size:26px}.mets span{font-size:11.5px;line-height:1.45;display:block}
+  .chips span{font-size:11.5px;padding:5px 9px}
+  .viz{margin:0 -20px;border-radius:0;border-left:0;border-right:0;aspect-ratio:1.12}
+  .viz .k{top:16px;left:20px}
+  .role{padding:24px 0}.role h3{font-size:25px}.role li{font-size:14.5px}
+  .kit2{gap:12px}.panel{padding:20px}.panel button{font-size:12.5px;padding:6px 10px}.panel .note{font-size:13.5px}
+  .edu{gap:12px}.cred{padding:22px}.cred h3{font-size:22px}
+  .wall{gap:12px}.honor,.honor.hero2{min-height:0;padding:58px 20px 20px}
+  .honor .big,.honor.hero2 .big{font-size:40px;top:12px;right:16px}
+  .honor h3{font-size:20px}
+  .contact h2{font-size:64px}.contact .row{margin-top:22px;gap:28px}.contact p{font-size:16px}
+  .sig{margin-top:22px}
+  .links a{padding:14px 0}
+  footer{margin-top:40px;padding:28px 0 40px}footer .wrap{flex-direction:column;align-items:flex-start;gap:16px}
+}
 </style>
 </head>
 <body>
@@ -295,7 +335,7 @@ footer .wrap{align-items:center}
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="tagline"><i></i>Cybersecurity Analyst · Security Researcher · Doctoral Student</span>
+    <span class="tagline"><i></i>Cybersecurity Analyst · Security Researcher<span class="dt"> · Doctoral Student</span></span>
     <div class="k">Security · Evidence · Automation</div>
     <h1 class="on"><span class="lm"><span>Venkataganesh</span></span><span class="lm"><span>Reddy</span></span><span class="lm"><span><em>Annapureddy.</em></span></span></h1>
     <p class="lede">I find what's <em>wrong</em> in systems, and prove it with evidence: vulnerability management, threat hunting and automation across finance, healthcare and enterprise IT.</p>
@@ -593,6 +633,7 @@ const cp=document.getElementById('copy');cp.onclick=async()=>{const t=cp.dataset
  mu.onclick=()=>{v.muted=!v.muted;mi.setAttribute('d',v.muted?MUTE:VOL);mu.setAttribute('aria-label',v.muted?'Unmute':'Mute')};
  cl.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape'&&arch.classList.contains('playing'))shut()});
 })();
+if(matchMedia('(hover: none)').matches)document.querySelectorAll('.panel .note').forEach(n=>{n.dataset.fb='Tap a tool to see how I used it.';n.textContent=n.dataset.fb});
 window.__ganeshOK=true;
 </script>
 </body>
